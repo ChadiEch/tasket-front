@@ -43,4 +43,10 @@ export default defineConfig({
       ],
     },
   },
+  preview: {
+    host: true,
+    port: 8080,
+    strictPort: true,
+    allowedHosts: ['.railway.app'],
+  },
 })
