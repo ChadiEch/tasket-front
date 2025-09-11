@@ -51,12 +51,28 @@ const apiRequest = async (endpoint, options = {}) => {
   });
 
   // Construct the full URL properly
-  // For Railway deployment and local development, we use relative URLs
-  // and let the proxy or Railway's routing handle the backend connection
-  const fullUrl = `${API_BASE_URL}${endpoint}`;
+  let fullUrl;
+  
+  // Check if we're using Railway internal networking
+  if (API_BASE_URL.includes('railway.internal')) {
+    // For Railway internal networking, construct the URL correctly
+    // The API_BASE_URL should be "http://tasket-back.railway.internal/api"
+    // We just need to append the endpoint (which should start with /)
+    const normalizedEndpoint = endpoint.startsWith('/') ? endpoint : '/' + endpoint;
+    fullUrl = `${API_BASE_URL}${normalizedEndpoint}`;
+  } else if (API_BASE_URL.startsWith('http')) {
+    // For other absolute URLs, ensure we don't double-slash
+    const normalizedEndpoint = endpoint.startsWith('/') ? endpoint : '/' + endpoint;
+    fullUrl = `${API_BASE_URL}${normalizedEndpoint}`;
+  } else {
+    // For relative URLs (development with proxy), prepend the base URL
+    fullUrl = `${API_BASE_URL}${endpoint}`;
+  }
 
   // Use the full URL for the fetch request
-  const response = await fetch(fullUrl, config);
+  // Create a Request object to ensure the URL is treated as absolute
+  const request = new Request(fullUrl, config);
+  const response = await fetch(request);
   
   // Log the response for debugging
   console.log('API Response:', {

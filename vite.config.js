@@ -20,7 +20,7 @@ export default defineConfig(({ mode }) => {
     server: {
       proxy: {
         '/api': {
-          target: 'http://tasket-back.railway.internal',
+          target: 'http://localhost:8080',
           changeOrigin: true,
           secure: false,
           // Handle case where backend is not running locally
@@ -38,7 +38,7 @@ export default defineConfig(({ mode }) => {
           },
         },
         '/uploads': {
-          target: 'http://tasket-back.railway.internal',
+          target: 'http://localhost:8080',
           changeOrigin: true,
           secure: false,
           // Handle case where backend is not running locally

@@ -11,7 +11,14 @@ const testConnection = async () => {
   try {
     console.log('Testing connection to:', import.meta.env.VITE_API_BASE_URL);
     
-    const response = await fetch(import.meta.env.VITE_API_BASE_URL + '/auth/profile', {
+    // Fix the URL construction
+    const baseUrl = import.meta.env.VITE_API_BASE_URL || '/api';
+    const normalizedEndpoint = '/auth/profile';
+    const fullUrl = baseUrl.startsWith('http') 
+      ? `${baseUrl}${normalizedEndpoint}`
+      : `${baseUrl}${normalizedEndpoint}`;
+    
+    const response = await fetch(fullUrl, {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
