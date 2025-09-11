@@ -50,11 +50,18 @@ const apiRequest = async (endpoint, options = {}) => {
     body: config.body instanceof FormData ? 'FormData' : config.body
   });
 
-  const response = await fetch(`${API_BASE_URL}${endpoint}`, config);
+  // Construct the full URL properly
+  // For absolute URLs (including Railway internal networking), use them as-is
+  // For relative URLs (development with proxy), prepend the base URL
+  const fullUrl = API_BASE_URL.startsWith('http') 
+    ? `${API_BASE_URL}${endpoint.startsWith('/') ? endpoint : '/' + endpoint}`
+    : `${API_BASE_URL}${endpoint}`;
+
+  const response = await fetch(fullUrl, config);
   
   // Log the response for debugging
   console.log('API Response:', {
-    url: `${API_BASE_URL}${endpoint}`,
+    url: fullUrl,
     status: response.status,
     ok: response.ok
   });
@@ -64,7 +71,7 @@ const apiRequest = async (endpoint, options = {}) => {
     
     // Log the error for debugging
     console.error('API Error:', {
-      url: `${API_BASE_URL}${endpoint}`,
+      url: fullUrl,
       status: response.status,
       error: error
     });
