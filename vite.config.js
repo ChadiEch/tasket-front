@@ -16,7 +16,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'http://tasket-back.railway.internal',
+        target: process.env.VITE_API_BASE_URL?.replace('/api', '') || 'http://localhost:8080',
         changeOrigin: true,
         secure: false,
         // Handle case where backend is not running locally
@@ -27,14 +27,14 @@ export default defineConfig({
               'Content-Type': 'application/json',
             });
             res.end(JSON.stringify({
-              message: 'Backend service unavailable. Please ensure the backend is running on Railway.',
+              message: 'Backend service unavailable. Please ensure the backend is running.',
               error: 'SERVICE_UNAVAILABLE'
             }));
           });
         },
       },
       '/uploads': {
-        target: 'http://tasket-back.railway.internal',
+        target: process.env.VITE_API_BASE_URL?.replace('/api', '') || 'http://localhost:8080',
         changeOrigin: true,
         secure: false,
         // Handle case where backend is not running locally
@@ -45,7 +45,7 @@ export default defineConfig({
               'Content-Type': 'application/json',
             });
             res.end(JSON.stringify({
-              message: 'Backend service unavailable for file uploads. Please ensure the backend is running on Railway.',
+              message: 'Backend service unavailable for file uploads. Please ensure the backend is running.',
               error: 'SERVICE_UNAVAILABLE'
             }));
           });

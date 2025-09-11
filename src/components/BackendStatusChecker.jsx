@@ -93,9 +93,16 @@ const BackendStatusChecker = () => {
               <ul className="list-disc list-inside mt-1">
                 <li>You have a backend service running</li>
                 <li>Your VITE_API_BASE_URL in .env points to the correct backend</li>
-                <li>If running locally, the backend is on port 5002</li>
-                <li>If deploying on Railway, ensure your backend service is named "tasket-back"</li>
+                <li>If running locally, the backend should be accessible</li>
+                <li>If deploying on Railway:
+                  <ul className="list-disc list-inside ml-5">
+                    <li>Ensure your backend service is named "tasket-back"</li>
+                    <li>Both frontend and backend must be in the same Railway project</li>
+                    <li>Check that your backend is running on port 8080</li>
+                  </ul>
+                </li>
               </ul>
+              <p className="mt-2">Current configuration: {apiBaseUrl}</p>
             </div>
           )}
         </div>

@@ -147,14 +147,38 @@ The application includes a backend status checker that will display connection i
    - `VITE_API_BASE_URL` = `http://tasket-back.railway.internal/api`
    - `VITE_WS_BASE_URL` = `http://tasket-back.railway.internal`
 
+### Railway Service Naming Requirements
+
+For the internal networking to work correctly:
+
+1. Your backend service MUST be named "tasket-back" in Railway
+2. Both frontend and backend services must be in the same Railway project
+3. The backend service should listen on port 8080
+
+If your backend service has a different name, you will need to either:
+- Rename your backend service to "tasket-back", or
+- Update the environment variables to use your actual backend URL
+
 ### Connecting to a Deployed Backend
 
-Since the backend has been removed from this repository, you'll need to deploy the backend separately and update the environment variables to point to your deployed backend.
+This frontend application requires a backend service to function. You'll need to deploy the backend separately and ensure proper connectivity.
 
-If you don't have a backend deployed yet, you can:
-1. Deploy a separate backend service on Railway
-2. Update the environment variables in your Railway project settings to point to that backend
-3. Use the default credentials (admin@example.com / admin123) to log in
+To connect to a deployed backend:
+
+1. Deploy your backend service on Railway
+2. Ensure both frontend and backend are in the same Railway project
+3. Name your backend service "tasket-back" for automatic internal networking
+4. The backend should listen on port 8080
+
+If you cannot name your backend service "tasket-back", you will need to:
+1. Find the public URL of your backend service
+2. Update the environment variables in your Railway project settings:
+   - `VITE_API_BASE_URL` = `https://your-backend-url.up.railway.app/api`
+   - `VITE_WS_BASE_URL` = `https://your-backend-url.up.railway.app`
+
+Use the default credentials to log in:
+- Email: admin@example.com
+- Password: admin123
 
 ### Railway Internal Networking
 
