@@ -8,6 +8,11 @@ vi.mock('../context/AuthContext', () => ({
   useAuth: vi.fn(),
 }))
 
+// Mock the BackendStatusChecker component
+vi.mock('../components/BackendStatusChecker', () => ({
+  default: () => <div>Backend Status Checker</div>
+}))
+
 // Mock window.alert
 const mockAlert = vi.fn()
 global.alert = mockAlert
@@ -162,7 +167,7 @@ describe('Login', () => {
   it('shows loading state during form submission', async () => {
     const user = userEvent.setup()
     // Mock a delayed response
-    mockSignIn.mockImplementation(() => new Promise(resolve => setTimeout(resolve, 100)))
+    mockSignIn.mockImplementation(() => new Promise(resolve => setTimeout(() => resolve({ user: null, error: null }), 100)))
     
     render(<Login />)
     
@@ -174,8 +179,8 @@ describe('Login', () => {
     
     // Button should be disabled and show loading state
     expect(submitButton).toBeDisabled()
-    // Check for loading spinner SVG
-    expect(screen.getByRole('button', { name: /sign in/i })).toContainHTML('animate-spin')
+    // Check for loading spinner SVG by looking for the animate-spin class
+    expect(screen.getByRole('button', { name: /sign in/i }).querySelector('svg')).toHaveClass('animate-spin')
   })
 
   it('clears error when switching between login and signup', async () => {

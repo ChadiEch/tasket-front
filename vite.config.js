@@ -16,9 +16,10 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: process.env.VITE_API_BASE_URL?.replace('/api', '') || 'http://localhost:8080',
+        target: process.env.VITE_API_BASE_URL || 'http://localhost:8080',
         changeOrigin: true,
         secure: false,
+        rewrite: (path) => path.replace(/^\/api/, ''),
         // Handle case where backend is not running locally
         configure: (proxy, options) => {
           proxy.on('error', (err, req, res) => {
@@ -34,9 +35,10 @@ export default defineConfig({
         },
       },
       '/uploads': {
-        target: process.env.VITE_API_BASE_URL?.replace('/api', '') || 'http://localhost:8080',
+        target: process.env.VITE_API_BASE_URL || 'http://localhost:8080',
         changeOrigin: true,
         secure: false,
+        rewrite: (path) => path.replace(/^\/uploads/, ''),
         // Handle case where backend is not running locally
         configure: (proxy, options) => {
           proxy.on('error', (err, req, res) => {

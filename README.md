@@ -94,18 +94,18 @@ npm run dev
 
 # For local development with a backend running on localhost:5002
 # Uncomment these lines if you have a local backend running on port 5002
-# VITE_API_BASE_URL=http://localhost:5002/api
-# VITE_WS_BASE_URL=http://localhost:5002
+VITE_API_BASE_URL=http://localhost:5002
+VITE_WS_BASE_URL=http://localhost:5002
 
 # For connecting to a deployed backend (recommended for Railway deployment)
 # Replace these with your actual deployed backend URLs
-# VITE_API_BASE_URL=https://your-actual-backend-domain.railway.app/api
+# VITE_API_BASE_URL=https://your-actual-backend-domain.railway.app
 # VITE_WS_BASE_URL=https://your-actual-backend-domain.railway.app
 
 # Default configuration using Railway internal networking
 # This assumes your backend service is named "tasket-back" in Railway
-VITE_API_BASE_URL=http://tasket-back.railway.internal/api
-VITE_WS_BASE_URL=http://tasket-back.railway.internal
+# VITE_API_BASE_URL=http://tasket-back.railway.internal
+# VITE_WS_BASE_URL=http://tasket-back.railway.internal
 ```
 
 ### Backend Requirements
@@ -144,7 +144,7 @@ The application includes a backend status checker that will display connection i
    - Output Directory: `dist`
    - Install Command: `npm install`
 4. Add environment variables:
-   - `VITE_API_BASE_URL` = `http://tasket-back.railway.internal/api`
+   - `VITE_API_BASE_URL` = `http://tasket-back.railway.internal`
    - `VITE_WS_BASE_URL` = `http://tasket-back.railway.internal`
 
 ### Railway Service Naming Requirements
@@ -173,7 +173,7 @@ To connect to a deployed backend:
 If you cannot name your backend service "tasket-back", you will need to:
 1. Find the public URL of your backend service
 2. Update the environment variables in your Railway project settings:
-   - `VITE_API_BASE_URL` = `https://your-backend-url.up.railway.app/api`
+   - `VITE_API_BASE_URL` = `https://your-backend-url.up.railway.app`
    - `VITE_WS_BASE_URL` = `https://your-backend-url.up.railway.app`
 
 Use the default credentials to log in:

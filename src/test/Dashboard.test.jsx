@@ -117,13 +117,15 @@ describe('Dashboard', () => {
     render(<Dashboard />)
     
     // Check task summary section
-    const plannedTasks = screen.getByText('1') // 2 planned tasks but only one should show in specific context
-    const inProgressTasks = screen.getByText('1') // 1 in-progress task  
-    const completedTasks = screen.getByText('1') // 1 completed task
+    // Looking for the values in the colored boxes
+    expect(screen.getByText('Planned')).toBeInTheDocument()
+    expect(screen.getByText('In Progress')).toBeInTheDocument()
+    expect(screen.getByText('Completed')).toBeInTheDocument()
     
-    expect(plannedTasks).toBeInTheDocument()
-    expect(inProgressTasks).toBeInTheDocument()
-    expect(completedTasks).toBeInTheDocument()
+    // Check the actual count values
+    expect(screen.getByText(taskStats.planned.toString())).toBeInTheDocument()
+    expect(screen.getByText(taskStats.inProgress.toString())).toBeInTheDocument()
+    expect(screen.getByText(taskStats.completed.toString())).toBeInTheDocument()
   })
 
   it('renders charts with correct data', () => {

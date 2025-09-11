@@ -1,6 +1,9 @@
 // API configuration for Node.js backend
-// Use relative URLs when using proxy, absolute URLs in production
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
+// In production, use the VITE_API_BASE_URL directly
+// In development, use the proxy path '/api'
+const API_BASE_URL = import.meta.env.PROD 
+  ? (import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080') 
+  : '/api';
 
 // Get auth token from localStorage
 const getAuthToken = () => {
