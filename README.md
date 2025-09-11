@@ -152,8 +152,8 @@ The application includes a backend status checker that will display connection i
    - Output Directory: `dist`
    - Install Command: `npm install`
 4. Add environment variables:
-   - `VITE_API_BASE_URL` = `https://your-backend-url.up.railway.app/api`
-   - `VITE_WS_BASE_URL` = `https://your-backend-url.up.railway.app`
+   - `VITE_API_BASE_URL` = `http://tasket-back.railway.internal/api`
+   - `VITE_WS_BASE_URL` = `http://tasket-back.railway.internal`
 
 ### Connecting to a Deployed Backend
 
@@ -163,6 +163,15 @@ If you don't have a backend deployed yet, you can:
 1. Deploy a separate backend service on Railway
 2. Update the environment variables in your Railway project settings to point to that backend
 3. Use the default credentials (admin@example.com / admin123) to log in
+
+### Railway Internal Networking
+
+This project is configured to use Railway's internal networking by default. When both the frontend and backend services are deployed on Railway with the backend service named "tasket-back", the frontend will automatically connect to the backend using the internal URL `http://tasket-back.railway.internal`.
+
+This approach provides:
+- Better performance (no external network hops)
+- Enhanced security (traffic stays within Railway's internal network)
+- No need to expose backend ports publicly
 
 ## Project Details
 
@@ -226,5 +235,7 @@ There are three user roles:
 - `DELETE /api/tasks/:id` - Delete task
 
 ## Database Schema
+
+```
 
 ```

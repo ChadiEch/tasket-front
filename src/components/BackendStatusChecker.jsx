@@ -109,6 +109,7 @@ const BackendStatusChecker = () => {
                     <li>You have a backend service running</li>
                     <li>Your VITE_API_BASE_URL in .env points to the correct backend</li>
                     <li>If running locally, the backend is on port 5002</li>
+                    <li>If deploying on Railway, ensure your backend service is named "tasket-back"</li>
                   </ul>
                 </div>
               )}
