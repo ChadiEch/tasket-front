@@ -20,10 +20,9 @@ export default defineConfig(({ mode }) => {
     server: {
       proxy: {
         '/api': {
-          target: env.VITE_API_BASE_URL || 'http://localhost:8080',
+          target: 'http://tasket-back.railway.internal',
           changeOrigin: true,
           secure: false,
-          rewrite: (path) => path.replace(/^\/api/, ''),
           // Handle case where backend is not running locally
           configure: (proxy, options) => {
             proxy.on('error', (err, req, res) => {
@@ -39,10 +38,9 @@ export default defineConfig(({ mode }) => {
           },
         },
         '/uploads': {
-          target: env.VITE_API_BASE_URL || 'http://localhost:8080',
+          target: 'http://tasket-back.railway.internal',
           changeOrigin: true,
           secure: false,
-          rewrite: (path) => path.replace(/^\/uploads/, ''),
           // Handle case where backend is not running locally
           configure: (proxy, options) => {
             proxy.on('error', (err, req, res) => {

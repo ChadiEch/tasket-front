@@ -51,12 +51,11 @@ const apiRequest = async (endpoint, options = {}) => {
   });
 
   // Construct the full URL properly
-  // For absolute URLs (including Railway internal networking), use them as-is
-  // For relative URLs (development with proxy), prepend the base URL
-  const fullUrl = API_BASE_URL.startsWith('http') 
-    ? `${API_BASE_URL}${endpoint.startsWith('/') ? endpoint : '/' + endpoint}`
-    : `${API_BASE_URL}${endpoint}`;
+  // For Railway deployment and local development, we use relative URLs
+  // and let the proxy or Railway's routing handle the backend connection
+  const fullUrl = `${API_BASE_URL}${endpoint}`;
 
+  // Use the full URL for the fetch request
   const response = await fetch(fullUrl, config);
   
   // Log the response for debugging
