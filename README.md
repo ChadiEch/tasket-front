@@ -91,27 +91,42 @@ npm run dev
 ### Frontend (.env)
 ```env
 # For local development with a backend running on localhost:5002
+# Uncomment these lines if you have a local backend running on port 5002
 # VITE_API_BASE_URL=http://localhost:5002/api
 # VITE_WS_BASE_URL=http://localhost:5002
 
 # For connecting to a deployed backend (recommended for Railway deployment)
-VITE_API_BASE_URL=https://your-backend-domain.railway.app/api
-VITE_WS_BASE_URL=https://your-backend-domain.railway.app
+# Replace these with your actual deployed backend URLs
+# VITE_API_BASE_URL=https://your-actual-backend-domain.railway.app/api
+# VITE_WS_BASE_URL=https://your-actual-backend-domain.railway.app
 
-# To use a local backend, uncomment the lines above and comment out the lines below
+# Default configuration using Railway internal networking
+# This assumes your backend service is named "tasket-back" in Railway
+VITE_API_BASE_URL=http://tasket-back.railway.internal/api
+VITE_WS_BASE_URL=http://tasket-back.railway.internal
+
+# If you want to use mock data instead of a real backend, uncomment this:
+# VITE_USE_MOCK_DATA=true
 ```
 
 ### Backend Requirements
 
-This frontend application requires a backend server to function properly. You can either:
+This frontend application requires a backend server to function properly. You have several options:
 
 1. **Run a local backend server**:
    - Set up a Node.js backend on port 5002
-   - The frontend will automatically proxy API requests to this server
+   - Uncomment the localhost lines in your .env file
 
 2. **Connect to a deployed backend**:
    - Update the environment variables in your .env file to point to your deployed backend
    - Deploy the backend separately (instructions would be in the backend documentation)
+
+3. **Use mock data mode**:
+   - Set `VITE_USE_MOCK_DATA=true` in your .env file
+   - This allows you to test the frontend without a backend
+   - Use these credentials to log in:
+     - Admin: admin@example.com / admin123
+     - Employee: employee@example.com / employee123
 
 ### Default Credentials
 

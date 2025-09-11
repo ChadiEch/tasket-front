@@ -1,6 +1,29 @@
 // API configuration for Node.js backend
 // Use relative URLs when using proxy, absolute URLs in production
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
+const USE_MOCK_DATA = import.meta.env.VITE_USE_MOCK_DATA === 'true';
+
+// Mock data for development
+const mockUsers = [
+  {
+    id: 1,
+    email: 'admin@example.com',
+    name: 'Admin User',
+    role: 'admin',
+    department_id: 1,
+    photo: null
+  },
+  {
+    id: 2,
+    email: 'employee@example.com',
+    name: 'Employee User',
+    role: 'employee',
+    department_id: 1,
+    photo: null
+  }
+];
+
+const mockToken = 'mock-jwt-token';
 
 // Get auth token from localStorage
 const getAuthToken = () => {
@@ -22,8 +45,50 @@ const removeAuthToken = () => {
   localStorage.removeItem('authToken');
 };
 
+// Mock API delay to simulate network requests
+const mockDelay = (ms = 500) => new Promise(resolve => setTimeout(resolve, ms));
+
+// Mock API request helper
+const mockApiRequest = async (endpoint, options = {}) => {
+  await mockDelay();
+  
+  // Simulate different endpoints
+  if (endpoint.includes('/auth/login')) {
+    const { email, password } = options.body;
+    
+    // Check for default credentials
+    const user = mockUsers.find(u => u.email === email);
+    if (user && (password === 'admin123' || password === 'employee123')) {
+      return {
+        token: mockToken,
+        employee: user
+      };
+    }
+    
+    throw new Error('Invalid credentials');
+  }
+  
+  if (endpoint.includes('/auth/profile')) {
+    const token = getAuthToken();
+    if (!token) {
+      throw new Error('Unauthorized');
+    }
+    
+    const user = mockUsers[0]; // Return first user as mock profile
+    return { employee: user };
+  }
+  
+  // For other endpoints, return empty data
+  return { data: [] };
+};
+
 // API request helper with authentication
 const apiRequest = async (endpoint, options = {}) => {
+  // If using mock data, use the mock API instead
+  if (USE_MOCK_DATA) {
+    return mockApiRequest(endpoint, options);
+  }
+  
   const token = getAuthToken();
   const config = {
     ...options,
@@ -50,45 +115,55 @@ const apiRequest = async (endpoint, options = {}) => {
     body: config.body instanceof FormData ? 'FormData' : config.body
   });
 
-  const response = await fetch(`${API_BASE_URL}${endpoint}`, config);
-  
-  // Log the response for debugging
-  console.log('API Response:', {
-    url: `${API_BASE_URL}${endpoint}`,
-    status: response.status,
-    ok: response.ok
-  });
-  
-  if (!response.ok) {
-    const error = await response.json().catch(() => ({ message: 'Network error' }));
+  try {
+    const response = await fetch(`${API_BASE_URL}${endpoint}`, config);
     
-    // Log the error for debugging
-    console.error('API Error:', {
+    // Log the response for debugging
+    console.log('API Response:', {
       url: `${API_BASE_URL}${endpoint}`,
       status: response.status,
-      error: error
+      ok: response.ok
     });
     
-    // Handle validation errors from express-validator
-    if (error.errors && Array.isArray(error.errors)) {
-      const errorMessages = error.errors.map(e => e.msg || e.message).join(', ');
-      throw new Error(errorMessages);
+    if (!response.ok) {
+      const error = await response.json().catch(() => ({ message: 'Network error' }));
+      
+      // Log the error for debugging
+      console.error('API Error:', {
+        url: `${API_BASE_URL}${endpoint}`,
+        status: response.status,
+        error: error
+      });
+      
+      // Handle validation errors from express-validator
+      if (error.errors && Array.isArray(error.errors)) {
+        const errorMessages = error.errors.map(e => e.msg || e.message).join(', ');
+        throw new Error(errorMessages);
+      }
+      
+      // Handle single error message
+      if (error.message) {
+        throw new Error(error.message);
+      }
+      
+      // Handle generic "invalid value" errors
+      if (response.status === 400) {
+        throw new Error('Invalid value provided for one or more fields. Please check your input and try again.');
+      }
+      
+      throw new Error(`HTTP error! status: ${response.status}`);
     }
-    
-    // Handle single error message
-    if (error.message) {
-      throw new Error(error.message);
-    }
-    
-    // Handle generic "invalid value" errors
-    if (response.status === 400) {
-      throw new Error('Invalid value provided for one or more fields. Please check your input and try again.');
-    }
-    
-    throw new Error(`HTTP error! status: ${response.status}`);
-  }
 
-  return response.json();
+    return response.json();
+  } catch (error) {
+    // Handle network errors specifically
+    if (error instanceof TypeError && error.message === 'Failed to fetch') {
+      throw new Error('Unable to connect to the backend server. Please check your network connection and backend configuration.');
+    }
+    
+    // Re-throw other errors
+    throw error;
+  }
 };
 
 // Authentication API
