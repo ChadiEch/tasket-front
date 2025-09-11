@@ -1,4 +1,5 @@
 // API configuration for Node.js backend
+// Use relative URLs when using proxy, absolute URLs in production
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
 
 // Get auth token from localStorage
@@ -41,104 +42,58 @@ const apiRequest = async (endpoint, options = {}) => {
     config.body = JSON.stringify(config.body);
   }
 
-  // Construct the full URL
-  let fullUrl;
-  if (import.meta.env.PROD && API_BASE_URL.startsWith('http')) {
-    // In production, use the VITE_API_BASE_URL directly
-    // The endpoint should not start with /api since the base URL already includes it
-    if (endpoint.startsWith('/api')) {
-      fullUrl = `${API_BASE_URL}${endpoint.substring(4)}`; // Remove /api prefix
-    } else {
-      fullUrl = `${API_BASE_URL}${endpoint}`;
-    }
-  } else {
-    // In development, use the proxy path
-    fullUrl = `${API_BASE_URL}${endpoint}`;
-  }
-
   // Log the request for debugging
   console.log('API Request:', {
-    url: fullUrl,
+    url: `${API_BASE_URL}${endpoint}`,
     hasToken: !!token,
     headers: config.headers,
     body: config.body instanceof FormData ? 'FormData' : config.body
   });
 
-  try {
-    const response = await fetch(fullUrl, config);
+  const response = await fetch(`${API_BASE_URL}${endpoint}`, config);
+  
+  // Log the response for debugging
+  console.log('API Response:', {
+    url: `${API_BASE_URL}${endpoint}`,
+    status: response.status,
+    ok: response.ok
+  });
+  
+  if (!response.ok) {
+    const error = await response.json().catch(() => ({ message: 'Network error' }));
     
-    // Log the response for debugging
-    console.log('API Response:', {
-      url: fullUrl,
+    // Log the error for debugging
+    console.error('API Error:', {
+      url: `${API_BASE_URL}${endpoint}`,
       status: response.status,
-      ok: response.ok
+      error: error
     });
     
-    if (!response.ok) {
-      const error = await response.json().catch(() => ({ message: 'Network error' }));
-      
-      // Log the error for debugging
-      console.error('API Error:', {
-        url: fullUrl,
-        status: response.status,
-        error: error
-      });
-      
-      // Handle validation errors from express-validator
-      if (error.errors && Array.isArray(error.errors)) {
-        const errorMessages = error.errors.map(e => e.msg || e.message).join(', ');
-        throw new Error(errorMessages);
-      }
-      
-      // Handle single error message
-      if (error.message) {
-        throw new Error(error.message);
-      }
-      
-      // Handle generic "invalid value" errors
-      if (response.status === 400) {
-        throw new Error('Invalid value provided for one or more fields. Please check your input and try again.');
-      }
-      
-      // Handle unauthorized access
-      if (response.status === 401) {
-        removeAuthToken();
-        throw new Error('Your session has expired. Please sign in again.');
-      }
-      
-      // Handle forbidden access
-      if (response.status === 403) {
-        throw new Error('Access denied. You do not have permission to perform this action.');
-      }
-      
-      // Handle not found
-      if (response.status === 404) {
-        throw new Error('The requested resource was not found.');
-      }
-      
-      throw new Error(`HTTP error! status: ${response.status}`);
-    }
-
-    return response.json();
-  } catch (error) {
-    // Handle network errors specifically
-    if (error instanceof TypeError && error.message === 'Failed to fetch') {
-      console.error('Network error details:', {
-        url: fullUrl,
-        message: error.message
-      });
-      throw new Error('Unable to connect to the backend server. Please check your network connection and backend configuration.');
+    // Handle validation errors from express-validator
+    if (error.errors && Array.isArray(error.errors)) {
+      const errorMessages = error.errors.map(e => e.msg || e.message).join(', ');
+      throw new Error(errorMessages);
     }
     
-    // Re-throw other errors
-    throw error;
+    // Handle single error message
+    if (error.message) {
+      throw new Error(error.message);
+    }
+    
+    // Handle generic "invalid value" errors
+    if (response.status === 400) {
+      throw new Error('Invalid value provided for one or more fields. Please check your input and try again.');
+    }
+    
+    throw new Error(`HTTP error! status: ${response.status}`);
   }
+
+  return response.json();
 };
 
 // Authentication API
 export const authAPI = {
   login: async (email, password) => {
-    console.log('Attempting login with:', { email });
     const response = await apiRequest('/auth/login', {
       method: 'POST',
       headers: {
