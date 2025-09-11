@@ -27,10 +27,16 @@ const Login = () => {
         })
         alert('Check your email for the confirmation link!')
       } else {
-        await signIn(formData.email, formData.password)
+        console.log('Attempting sign in with:', formData.email)
+        const result = await signIn(formData.email, formData.password)
+        console.log('Sign in result:', result)
+        if (result.error) {
+          setError(result.error)
+        }
       }
     } catch (error) {
-      setError(error.message)
+      console.error('Login form error:', error)
+      setError(error.message || 'An unexpected error occurred')
     } finally {
       setLoading(false)
     }

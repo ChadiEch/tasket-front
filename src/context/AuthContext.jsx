@@ -36,17 +36,20 @@ export const AuthProvider = ({ children }) => {
 
   const signIn = async (email, password) => {
     try {
+      console.log('Attempting to sign in with:', { email });
       setLoading(true);
       setError(null);
       
       const response = await authAPI.login(email, password);
+      console.log('Sign in response:', response);
       setUser(response.employee);
       
       return { user: response.employee, error: null };
     } catch (error) {
       console.error('Sign in error:', error);
-      setError(error.message);
-      return { user: null, error: error.message };
+      const errorMessage = error.message || 'An unknown error occurred during sign in';
+      setError(errorMessage);
+      return { user: null, error: errorMessage };
     } finally {
       setLoading(false);
     }

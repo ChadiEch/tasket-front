@@ -86,6 +86,7 @@ const mockApiRequest = async (endpoint, options = {}) => {
 const apiRequest = async (endpoint, options = {}) => {
   // If using mock data, use the mock API instead
   if (USE_MOCK_DATA) {
+    console.log('Using mock data for endpoint:', endpoint);
     return mockApiRequest(endpoint, options);
   }
   
@@ -151,6 +152,22 @@ const apiRequest = async (endpoint, options = {}) => {
         throw new Error('Invalid value provided for one or more fields. Please check your input and try again.');
       }
       
+      // Handle unauthorized access
+      if (response.status === 401) {
+        removeAuthToken();
+        throw new Error('Your session has expired. Please sign in again.');
+      }
+      
+      // Handle forbidden access
+      if (response.status === 403) {
+        throw new Error('Access denied. You do not have permission to perform this action.');
+      }
+      
+      // Handle not found
+      if (response.status === 404) {
+        throw new Error('The requested resource was not found.');
+      }
+      
       throw new Error(`HTTP error! status: ${response.status}`);
     }
 
@@ -158,6 +175,10 @@ const apiRequest = async (endpoint, options = {}) => {
   } catch (error) {
     // Handle network errors specifically
     if (error instanceof TypeError && error.message === 'Failed to fetch') {
+      console.error('Network error details:', {
+        endpoint: `${API_BASE_URL}${endpoint}`,
+        message: error.message
+      });
       throw new Error('Unable to connect to the backend server. Please check your network connection and backend configuration.');
     }
     
@@ -169,6 +190,7 @@ const apiRequest = async (endpoint, options = {}) => {
 // Authentication API
 export const authAPI = {
   login: async (email, password) => {
+    console.log('Attempting login with:', { email });
     const response = await apiRequest('/auth/login', {
       method: 'POST',
       headers: {
