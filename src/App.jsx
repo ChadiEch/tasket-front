@@ -33,7 +33,6 @@ function AppContent() {
                   <ul className="list-disc list-inside mt-1">
                     <li>Check your backend connection settings in .env</li>
                     <li>Ensure your backend service is running</li>
-                    <li>Try enabling mock data mode by setting VITE_USE_MOCK_DATA=true in .env</li>
                   </ul>
                 </p>
               </div>

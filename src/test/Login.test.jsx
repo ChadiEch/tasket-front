@@ -98,7 +98,7 @@ describe('Login', () => {
   it('handles login error', async () => {
     const user = userEvent.setup()
     const errorMessage = 'Invalid credentials'
-    mockSignIn.mockRejectedValueOnce(new Error(errorMessage))
+    mockSignIn.mockResolvedValueOnce({ user: null, error: errorMessage })
     
     render(<Login />)
     
@@ -140,7 +140,7 @@ describe('Login', () => {
   it('handles signup error', async () => {
     const user = userEvent.setup()
     const errorMessage = 'Email already exists'
-    mockSignUp.mockRejectedValueOnce(new Error(errorMessage))
+    mockSignUp.mockResolvedValueOnce({ user: null, error: errorMessage })
     
     render(<Login />)
     
@@ -180,7 +180,7 @@ describe('Login', () => {
 
   it('clears error when switching between login and signup', async () => {
     const user = userEvent.setup()
-    mockSignIn.mockRejectedValueOnce(new Error('Login error'))
+    mockSignIn.mockResolvedValueOnce({ user: null, error: 'Login error' })
     
     render(<Login />)
     

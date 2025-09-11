@@ -49,6 +49,12 @@ const Login = () => {
     }))
   }
 
+  // Clear error when switching between login and signup
+  const toggleMode = () => {
+    setIsSignUp(!isSignUp)
+    setError('')
+  }
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full space-y-8">
@@ -71,7 +77,7 @@ const Login = () => {
 
         <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
           {error && (
-            <div className="bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded-md text-sm">
+            <div className="bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded-md text-sm" data-testid="error-message">
               {error}
             </div>
           )}
@@ -170,7 +176,7 @@ const Login = () => {
           <div className="text-center">
             <button
               type="button"
-              onClick={() => setIsSignUp(!isSignUp)}
+              onClick={toggleMode}
               className="text-indigo-600 hover:text-indigo-500 text-sm"
             >
               {isSignUp ? 'Already have an account? Sign in' : "Don't have an account? Sign up"}

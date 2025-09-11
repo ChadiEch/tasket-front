@@ -6,7 +6,6 @@ import RealTimeTaskList from './RealTimeTaskList';
 import { BarChart } from './charts/BarChart';
 import { PieChart } from './charts/PieChart';
 import { LineChart } from './charts/LineChart';
-import { sampleData, taskStatus, departmentEmployees } from '../data/mockData';
 
 const Dashboard = () => {
   const { departments, employees, tasks } = useApp();
@@ -151,7 +150,15 @@ const Dashboard = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="bg-white p-6 rounded-lg shadow-sm">
           <h2 className="text-lg font-medium text-gray-800 mb-4">Task Completion Trend</h2>
-          <LineChart data={sampleData} />
+          <LineChart data={[
+            { name: 'Mon', tasks: 12 },
+            { name: 'Tue', tasks: 19 },
+            { name: 'Wed', tasks: 3 },
+            { name: 'Thu', tasks: 5 },
+            { name: 'Fri', tasks: 2 },
+            { name: 'Sat', tasks: 3 },
+            { name: 'Sun', tasks: 15 }
+          ]} />
         </div>
         
         {/* Real-time Task List */}

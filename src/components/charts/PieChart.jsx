@@ -1,14 +1,23 @@
 import React from 'react';
-import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from 'recharts';
-import { pieChartData, COLORS } from '../../data/mockData';
+import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip, Legend } from 'recharts';
 
 const PieChartComponent = () => {
+  // Default data - will be overridden by props
+  const defaultData = [
+    { name: 'Group A', value: 400 },
+    { name: 'Group B', value: 300 },
+    { name: 'Group C', value: 300 },
+    { name: 'Group D', value: 200 },
+  ];
+
+  const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042'];
+
   return (
     <div className="h-72">
       <ResponsiveContainer width="100%" height="100%">
         <PieChart>
           <Pie
-            data={pieChartData}
+            data={defaultData}
             cx="50%"
             cy="50%"
             labelLine={false}
@@ -17,11 +26,11 @@ const PieChartComponent = () => {
             dataKey="value"
             label={({ name, percent }) => `${name} ${(percent * 100).toFixed(0)}%`}
           >
-            {pieChartData.map((entry, index) => (
+            {defaultData.map((entry, index) => (
               <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
             ))}
           </Pie>
-          <Tooltip formatter={(value) => `${value}`} />
+          <Tooltip />
           <Legend />
         </PieChart>
       </ResponsiveContainer>

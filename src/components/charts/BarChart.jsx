@@ -1,13 +1,21 @@
 import React from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
-import { barChartData } from '../../data/mockData';
 
 const BarChartComponent = () => {
+  // Default data - will be overridden by props
+  const defaultData = [
+    { name: 'Jan', value: 400 },
+    { name: 'Feb', value: 300 },
+    { name: 'Mar', value: 200 },
+    { name: 'Apr', value: 278 },
+    { name: 'May', value: 189 },
+  ];
+
   return (
     <div className="h-72">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart
-          data={barChartData}
+          data={defaultData}
           margin={{
             top: 5,
             right: 30,
@@ -20,8 +28,7 @@ const BarChartComponent = () => {
           <YAxis />
           <Tooltip />
           <Legend />
-          <Bar dataKey="online" fill="#8884d8" />
-          <Bar dataKey="inStore" fill="#82ca9d" />
+          <Bar dataKey="value" fill="#8884d8" />
         </BarChart>
       </ResponsiveContainer>
     </div>

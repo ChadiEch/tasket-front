@@ -1,29 +1,6 @@
 // API configuration for Node.js backend
 // Use relative URLs when using proxy, absolute URLs in production
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
-const USE_MOCK_DATA = import.meta.env.VITE_USE_MOCK_DATA === 'true';
-
-// Mock data for development
-const mockUsers = [
-  {
-    id: 1,
-    email: 'admin@example.com',
-    name: 'Admin User',
-    role: 'admin',
-    department_id: 1,
-    photo: null
-  },
-  {
-    id: 2,
-    email: 'employee@example.com',
-    name: 'Employee User',
-    role: 'employee',
-    department_id: 1,
-    photo: null
-  }
-];
-
-const mockToken = 'mock-jwt-token';
 
 // Get auth token from localStorage
 const getAuthToken = () => {
@@ -45,51 +22,8 @@ const removeAuthToken = () => {
   localStorage.removeItem('authToken');
 };
 
-// Mock API delay to simulate network requests
-const mockDelay = (ms = 500) => new Promise(resolve => setTimeout(resolve, ms));
-
-// Mock API request helper
-const mockApiRequest = async (endpoint, options = {}) => {
-  await mockDelay();
-  
-  // Simulate different endpoints
-  if (endpoint.includes('/auth/login')) {
-    const { email, password } = options.body;
-    
-    // Check for default credentials
-    const user = mockUsers.find(u => u.email === email);
-    if (user && (password === 'admin123' || password === 'employee123')) {
-      return {
-        token: mockToken,
-        employee: user
-      };
-    }
-    
-    throw new Error('Invalid credentials');
-  }
-  
-  if (endpoint.includes('/auth/profile')) {
-    const token = getAuthToken();
-    if (!token) {
-      throw new Error('Unauthorized');
-    }
-    
-    const user = mockUsers[0]; // Return first user as mock profile
-    return { employee: user };
-  }
-  
-  // For other endpoints, return empty data
-  return { data: [] };
-};
-
 // API request helper with authentication
 const apiRequest = async (endpoint, options = {}) => {
-  // If using mock data, use the mock API instead
-  if (USE_MOCK_DATA) {
-    console.log('Using mock data for endpoint:', endpoint);
-    return mockApiRequest(endpoint, options);
-  }
-  
   const token = getAuthToken();
   const config = {
     ...options,

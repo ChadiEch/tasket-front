@@ -3,21 +3,12 @@ import React, { useState, useEffect } from 'react';
 const BackendStatusChecker = () => {
   const [backendStatus, setBackendStatus] = useState('checking');
   const [apiBaseUrl, setApiBaseUrl] = useState('');
-  const [useMockData, setUseMockData] = useState(false);
 
   useEffect(() => {
-    // Get the API base URL and mock data setting from environment variables
+    // Get the API base URL from environment variables
     const baseUrl = import.meta.env.VITE_API_BASE_URL || '/api';
-    const mockData = import.meta.env.VITE_USE_MOCK_DATA === 'true';
     
     setApiBaseUrl(baseUrl);
-    setUseMockData(mockData);
-
-    // If using mock data, show a different message
-    if (mockData) {
-      setBackendStatus('mock');
-      return;
-    }
 
     // Check backend status
     const checkBackendStatus = async () => {
@@ -57,8 +48,6 @@ const BackendStatusChecker = () => {
         return 'Backend disconnected - please check your connection settings';
       case 'error':
         return 'Backend responded with an error';
-      case 'mock':
-        return 'Using mock data mode - no backend connection required';
       default:
         return 'Unknown status';
     }
@@ -74,15 +63,13 @@ const BackendStatusChecker = () => {
         return 'text-red-600';
       case 'error':
         return 'text-orange-600';
-      case 'mock':
-        return 'text-blue-600';
       default:
         return 'text-gray-600';
     }
   };
 
-  if (backendStatus === 'connected' || backendStatus === 'mock') {
-    return null; // Don't show anything if connected or using mock data
+  if (backendStatus === 'connected') {
+    return null; // Don't show anything if connected
   }
 
   return (
@@ -97,30 +84,17 @@ const BackendStatusChecker = () => {
           <p className={`text-sm ${getStatusColor()}`}>
             <span className="font-medium">Backend Status:</span> {getStatusMessage()}
           </p>
-          {!useMockData && (
-            <>
-              <p className="text-sm text-gray-700 mt-1">
-                Current API URL: {apiBaseUrl}
-              </p>
-              {backendStatus === 'disconnected' && (
-                <div className="mt-2 text-sm text-gray-700">
-                  <p>Please ensure:</p>
-                  <ul className="list-disc list-inside mt-1">
-                    <li>You have a backend service running</li>
-                    <li>Your VITE_API_BASE_URL in .env points to the correct backend</li>
-                    <li>If running locally, the backend is on port 5002</li>
-                    <li>If deploying on Railway, ensure your backend service is named "tasket-back"</li>
-                  </ul>
-                </div>
-              )}
-            </>
-          )}
-          {useMockData && (
+          <p className="text-sm text-gray-700 mt-1">
+            Current API URL: {apiBaseUrl}
+          </p>
+          {backendStatus === 'disconnected' && (
             <div className="mt-2 text-sm text-gray-700">
-              <p>In mock data mode, you can log in with:</p>
+              <p>Please ensure:</p>
               <ul className="list-disc list-inside mt-1">
-                <li>Email: admin@example.com, Password: admin123</li>
-                <li>Email: employee@example.com, Password: employee123</li>
+                <li>You have a backend service running</li>
+                <li>Your VITE_API_BASE_URL in .env points to the correct backend</li>
+                <li>If running locally, the backend is on port 5002</li>
+                <li>If deploying on Railway, ensure your backend service is named "tasket-back"</li>
               </ul>
             </div>
           )}

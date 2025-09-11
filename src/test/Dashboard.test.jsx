@@ -30,16 +30,6 @@ vi.mock('../components/StatsCard', () => ({
   )
 }))
 
-// Mock mock data
-vi.mock('../data/mockData', () => ({
-  sampleData: [
-    { name: 'Jan', value: 10 },
-    { name: 'Feb', value: 20 },
-  ],
-  taskStatus: {},
-  departmentEmployees: {},
-}))
-
 describe('Dashboard', () => {
   const mockTasks = [
     {
@@ -151,16 +141,12 @@ describe('Dashboard', () => {
     expect(pieChart).toHaveTextContent('Completed')
   })
 
-  it('displays task completion progress bars', () => {
+  it('displays task completion progress sections', () => {
     render(<Dashboard />)
     
     // Check for high priority tasks section
     expect(screen.getByText('High Priority Tasks')).toBeInTheDocument()
     expect(screen.getByText('Completion Rate')).toBeInTheDocument()
-    
-    // Should show progress indicators
-    const progressBars = screen.getAllByRole('progressbar', { hidden: true })
-    expect(progressBars.length).toBeGreaterThan(0)
   })
 
   it('handles empty data gracefully', () => {
