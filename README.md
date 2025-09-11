@@ -90,9 +90,43 @@ npm run dev
 
 ### Frontend (.env)
 ```env
-VITE_API_BASE_URL=http://localhost:5002/api
-VITE_WS_BASE_URL=http://localhost:5002
+# For local development with a backend running on localhost:5002
+# VITE_API_BASE_URL=http://localhost:5002/api
+# VITE_WS_BASE_URL=http://localhost:5002
+
+# For connecting to a deployed backend (recommended for Railway deployment)
+VITE_API_BASE_URL=https://your-backend-domain.railway.app/api
+VITE_WS_BASE_URL=https://your-backend-domain.railway.app
+
+# To use a local backend, uncomment the lines above and comment out the lines below
 ```
+
+### Backend Requirements
+
+This frontend application requires a backend server to function properly. You can either:
+
+1. **Run a local backend server**:
+   - Set up a Node.js backend on port 5002
+   - The frontend will automatically proxy API requests to this server
+
+2. **Connect to a deployed backend**:
+   - Update the environment variables in your .env file to point to your deployed backend
+   - Deploy the backend separately (instructions would be in the backend documentation)
+
+### Default Credentials
+
+When connecting to a new backend, you can use these default credentials:
+
+- Email: admin@example.com
+- Password: admin123
+
+### Backend Connection Status
+
+The application includes a backend status checker that will display connection information on the login page. If you see a warning about backend connectivity, please check:
+
+1. That your backend service is running
+2. That your VITE_API_BASE_URL in .env points to the correct backend
+3. That there are no network/firewall issues preventing connection
 
 ## Deployment to Railway
 
@@ -105,6 +139,15 @@ VITE_WS_BASE_URL=http://localhost:5002
 4. Add environment variables:
    - `VITE_API_BASE_URL` = `https://your-backend-url.up.railway.app/api`
    - `VITE_WS_BASE_URL` = `https://your-backend-url.up.railway.app`
+
+### Connecting to a Deployed Backend
+
+Since the backend has been removed from this repository, you'll need to deploy the backend separately and update the environment variables to point to your deployed backend.
+
+If you don't have a backend deployed yet, you can:
+1. Deploy a separate backend service on Railway
+2. Update the environment variables in your Railway project settings to point to that backend
+3. Use the default credentials (admin@example.com / admin123) to log in
 
 ## Project Details
 

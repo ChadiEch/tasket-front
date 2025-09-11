@@ -16,14 +16,40 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'http://localhost:5002',
+        target: 'tasket-back-production.up.railway.app',
         changeOrigin: true,
         secure: false,
+        // Handle case where backend is not running locally
+        configure: (proxy, options) => {
+          proxy.on('error', (err, req, res) => {
+            console.log('Backend proxy error:', err.message);
+            res.writeHead(503, {
+              'Content-Type': 'application/json',
+            });
+            res.end(JSON.stringify({
+              message: 'Backend service unavailable. Please ensure the backend is running on port 5002 or update the API URL in your environment variables.',
+              error: 'SERVICE_UNAVAILABLE'
+            }));
+          });
+        },
       },
       '/uploads': {
         target: 'http://localhost:5002',
         changeOrigin: true,
         secure: false,
+        // Handle case where backend is not running locally
+        configure: (proxy, options) => {
+          proxy.on('error', (err, req, res) => {
+            console.log('Uploads proxy error:', err.message);
+            res.writeHead(503, {
+              'Content-Type': 'application/json',
+            });
+            res.end(JSON.stringify({
+              message: 'Backend service unavailable for file uploads. Please ensure the backend is running on port 5002 or update the API URL in your environment variables.',
+              error: 'SERVICE_UNAVAILABLE'
+            }));
+          });
+        },
       }
     }
   },

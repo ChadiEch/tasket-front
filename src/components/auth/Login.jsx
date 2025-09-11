@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { useAuth } from '../../context/AuthContext'
+import BackendStatusChecker from '../BackendStatusChecker'
 
 const Login = () => {
   const { signIn, signUp } = useAuth()
@@ -45,6 +46,9 @@ const Login = () => {
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
       <div className="max-w-md w-full space-y-8">
+        {/* Backend Status Checker */}
+        <BackendStatusChecker />
+        
         <div>
           <div className="mx-auto h-12 w-12 flex items-center justify-center rounded-full bg-indigo-100">
             <svg className="h-6 w-6 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -173,9 +177,22 @@ const Login = () => {
                 <div className="absolute inset-0 flex items-center">
                   <div className="w-full border-t border-gray-300" />
                 </div>
-
+                <div className="relative flex justify-center text-sm">
+                  <span className="px-2 bg-white text-gray-500">
+                    Demo Credentials
+                  </span>
+                </div>
               </div>
 
+              <div className="mt-6 bg-gray-50 rounded-lg p-4 text-sm">
+                <p className="font-medium text-gray-900">Administrator:</p>
+                <p className="text-gray-600">admin@example.com</p>
+                <p className="text-gray-600">admin123</p>
+                
+                <p className="font-medium text-gray-900 mt-2">Employee:</p>
+                <p className="text-gray-600">employee@example.com</p>
+                <p className="text-gray-600">employee123</p>
+              </div>
             </div>
           )}
         </form>
